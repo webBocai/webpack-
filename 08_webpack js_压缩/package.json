@@ -1,0 +1,39 @@
+{
+  "name": "07-webpack-csdn",
+  "sideEffects": [
+    "*.css"
+  ],
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "build": "webpack --env production",
+    "dev": "webpack serve  --env development",
+    "build:profile": "webpack --profile --json > stats.json"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "compression-webpack-plugin": "^11.1.0",
+    "css-loader": "^7.1.2",
+    "css-minimizer-webpack-plugin": "^7.0.2",
+    "cssnano-preset-advanced": "^7.0.7",
+    "html-webpack-plugin": "^5.6.3",
+    "mini-css-extract-plugin": "^2.9.2",
+    "purgecss-webpack-plugin": "^7.0.2",
+    "speed-measure-webpack-v5-plugin": "^1.5.2",
+    "style-loader": "^4.0.0",
+    "terser": "^5.39.0",
+    "terser-webpack-plugin": "^5.3.14",
+    "webpack": "^5.99.7",
+    "webpack-bundle-analyzer": "^4.10.2",
+    "webpack-cli": "^6.0.1",
+    "webpack-dev-server": "^5.2.1"
+  },
+  "dependencies": {
+    "axios": "^1.9.0",
+    "dayjs": "^1.11.13",
+    "loadsh": "^0.0.4"
+  }
+}

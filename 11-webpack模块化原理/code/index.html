@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- <script>
+      let obj = {
+        default: () => {
+          const sum = (num1, num2) => {
+            return num1 + num2;
+          };
+          const sub = (num1, num2) => {
+            return num1 - num2;
+          };
+          const webpack_module_exports_ = {
+            sum,
+            sub,
+          };
+          return webpack_module_exports_;
+        },
+        count: {
+          num1: {
+            num2: () => {
+              return 2;
+            },
+          },
+        },
+      };
+      let module = {
+        exports: {},
+      };
+      let module1 = {
+        exports: {},
+      };
+
+      Object.defineProperty(module.exports, 'default', {
+        enumerable: true,
+        get: obj.default,
+      });
+
+      //   module1.exports.count = obj.count;
+      //   obj.count.num3 = 1;
+      //   console.log(module.exports.count);
+      //   console.log(module1.exports.count);
+      obj.default = () => {
+        return 888;
+      };
+      module1.exports.default = obj.default();
+
+      console.log(module.exports.default);
+      console.log(module1.exports.default);
+    </script> -->
+    <!-- <script src="./ESM模块原理.js"></script> -->
+    <script>
+      const add = () => {
+        return 2.3;
+      };
+      (() => {
+        add.r = () => {
+          return 'hello';
+        };
+      })();
+      const b = () => {
+        const h = add.r();
+        console.log(h);
+      };
+      b();
+    </script>
+  </body>
+</html>

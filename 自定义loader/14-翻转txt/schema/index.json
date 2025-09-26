@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "properties": {
+    "limtSize": {
+      "type": "number",
+      "description": "请输入文件限制大小，类型是数字"
+    },
+    "unit": {
+      "type": "string",
+      "enum": ["byte", "kb", "mb", "gb", "tb"],
+      "description": "请填写单位,值只能是：byte kb mb gb tb"
+    },
+    "filaName": {
+      "type": "string",
+      "description": "请输入文件名称"
+    }
+  },
+  "additionalProperties": true
+}

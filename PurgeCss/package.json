@@ -1,0 +1,21 @@
+{
+  "name": "purgecss",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "build:css": "postcss ./src/css/style.css -o ./dist/style.css",
+    "watch:css": "postcss ./src/css/style.css -o ./dist/style.css --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@fullhuman/postcss-purgecss": "^7.0.2",
+    "postcss": "^8.5.6",
+    "postcss-cli": "^11.0.1"
+  },
+  "dependencies": {
+    "purge-from-html": "^1.0.3"
+  }
+}

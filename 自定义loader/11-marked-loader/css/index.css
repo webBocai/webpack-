@@ -1,0 +1,10 @@
+pre{
+    background-color: #333434;
+    padding: 10px;
+    border-radius: 10px;
+    color: #fff;
+}
+.hljs-tag .hljs-name,.hljs-string{
+    color:#fff !important; ;
+
+}

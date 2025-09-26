@@ -1,0 +1,10 @@
+.title{
+    color: red; 
+    font-size: 40px;
+    -moz-border-radius: 10px;
+    border-radius: 10px;
+}
+.content{
+   color: red;
+   font-size: 80px;
+}

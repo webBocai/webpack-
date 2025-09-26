@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>CryptoJS AES-GCM Example</title>
+  </head>
+  <body>
+    <h1>请查看浏览器控制台</h1>
+
+    <script>
+      // 这是一个异步函数，因为加密操作都是异步的
+      async function encryptData() {
+        try {
+          // 你的原始数据
+          const keyString = 'di1J6yhjmlCjCi$gzZXJ2i@pG0$0nofg';
+          const ivString = 'di1J6yhjmlCjCi$gzZXJ2i@pG0$0nofg'; // 你提到IV和Key相同
+          const plaintext = '123';
+
+          // 1. 准备数据：将所有字符串转换为 Uint8Array
+          const encoder = new TextEncoder();
+          const keyData = encoder.encode(keyString); // 密钥原始数据 (32字节 -> 256位)
+          const iv = encoder.encode(ivString); // IV数据. AES-GCM推荐使用12字节的IV。这里从你的字符串截取。
+          console.log(iv);
+
+          const dataToEncrypt = encoder.encode(plaintext); // 要加密的数据
+
+          // --- 关键步骤 ---
+          // 2. 导入密钥：从原始数据创建 CryptoKey 对象
+          const cryptoKey = await crypto.subtle.importKey(
+            'raw', // 导入格式为原始二进制数据
+            keyData, // 密钥数据
+            { name: 'AES-GCM' }, // 密钥要用于的算法
+            false, // 密钥是否可被导出
+            ['encrypt', 'decrypt'] // 密钥的用途 (这里是加密和解密)
+          );
+
+          // 3. 执行加密
+          const encryptedData = await crypto.subtle.encrypt(
+            {
+              name: 'AES-GCM',
+              iv: iv, // 初始化向量 (必须是 ArrayBufferView)
+            },
+            cryptoKey, // 正确的 CryptoKey 对象
+            dataToEncrypt // 正确的 ArrayBufferView 数据
+          );
+
+          // `encryptedData` 是一个 ArrayBuffer，不容易直接查看。
+          // 通常会将其转换为 Base64 或 Hex 字符串以便存储或传输。
+          console.log('加密成功！');
+          console.log('原始 ArrayBuffer:', encryptedData);
+
+          // 示例：转换为 Base64 字符串
+          const base64String = btoa(String.fromCharCode.apply(null, new Uint8Array(encryptedData)));
+          console.log('Base64 结果:', base64String);
+          const decryptedData = await crypto.subtle.decrypt(
+            {
+              name: 'AES-GCM',
+              iv: iv, // 初始化向量 (必须是 ArrayBufferView)
+            },
+            cryptoKey, // 正确的 CryptoKey 对象
+            encryptedData // 正确的 ArrayBufferView 数据
+          );
+          console.log('解密成功！');
+          console.log('原始 ArrayBuffer:', decryptedData);
+          const decryptedString = new TextDecoder().decode(decryptedData);
+          console.log('解密后的字符串:', decryptedString);
+        } catch (error) {
+          console.error('加密失败:', error);
+        }
+      }
+
+      // 调用函数
+      encryptData();
+    </script>
+  </body>
+</html>

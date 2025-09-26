@@ -1,0 +1,18 @@
+/* ✅ 正确语法：移除 @font-face 中的空格 */
+@font-face {
+    font-family: 'CustomFont';       /* 自定义字体名称（随意命名） */
+    src: url('../fonts/www.otf') format('opentype'); 
+    /* 路径根据项目结构调整，建议使用相对路径 */
+}
+.content{
+    color: red;
+    font-size: 40px;
+    user-select:all;
+    font-family: 'CustomFont';
+}
+.bg{
+    min-width: 300px;
+    min-height: 1300px;
+    /* background-image: url('../asset/img/qd.jpg'); */
+    background-repeat: no-repeat;
+}

@@ -1,0 +1,19 @@
+{
+  "name": "11-marked-loader",
+  "version": "1.0.0",
+  "main": "index.js",
+  "license": "MIT",
+  "scripts": {
+    "build": "webpack"
+  },
+  "devDependencies": {
+    "css-loader": "^7.1.2",
+    "highlight.js": "^11.11.1",
+    "html-webpack-plugin": "^5.6.3",
+    "marked": "^15.0.11",
+    "marked-highlight": "^2.2.1",
+    "style-loader": "^4.0.0",
+    "webpack": "^5.99.8",
+    "webpack-cli": "^6.0.1"
+  }
+}

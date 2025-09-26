@@ -1,0 +1,1 @@
+{"version":3,"file":"bundle.js","mappings":";;;;AAAA,IAAMA,OAAO,GAAG,aAAa;AAE7BC,OAAO,CAACC,GAAG,CAACF,OAAO,CAAC;AAEpBC,OAAO,CAACC,GAAG,CAACC,KAAK,CAAC;AAElB,IAAMC,KAAK,GAAG,IAAI;AAClBH,OAAO,CAACC,GAAG,CAACE,KAAK,CAAC,C","sources":["webpack://04.source-map/./src/index.js"],"names":["message","console","log","count","hello"],"sourceRoot":""}

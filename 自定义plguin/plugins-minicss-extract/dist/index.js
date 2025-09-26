@@ -1,0 +1,1 @@
+(()=>{"use strict";const e=document.createElement("div");e.textContent="home主页",e.classList.add("content"),document.body.appendChild(e);const t=document.createElement("div");t.textContent="index主页",t.classList.add("index"),document.body.appendChild(t),console.log("home主页")})();

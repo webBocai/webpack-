@@ -1,0 +1,11 @@
+.content{
+    color: red;
+    font-size: 40px;
+    user-select:all;
+}
+.bg{
+    min-width: 300px;
+    min-height: 1300px;
+    background-image: url('../asset/img/qd.jpg');
+    background-repeat: no-repeat;
+}
